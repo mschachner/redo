@@ -18,6 +18,7 @@
  *
  * Settings, from the environment:
  *   PORT      port to listen on (default 8787)
+ *   HOST      address to listen on (default: every address of the machine)
  *   DATA      the world file (default ./data/world.json)
  *   STATIC    the built game to serve (default ./dist)
  *   SEED      the seed for a new world (default: three random words)
@@ -39,6 +40,7 @@ import { normalizeSeed, randomSeedName } from "../src/seeds";
 import { World, WORLD_H } from "../src/world";
 
 const PORT = Number(process.env.PORT ?? 8787);
+const HOST = process.env.HOST || undefined;
 const DATA = resolve(process.env.DATA ?? "data/world.json");
 const STATIC = resolve(process.env.STATIC ?? "dist");
 const PASSWORD = process.env.PASSWORD ?? "";
@@ -478,4 +480,4 @@ sockets.on("connection", (socket) => {
   });
 });
 
-http.listen(PORT, () => console.log(`redo server on port ${PORT}, world ${world.seedName}`));
+http.listen(PORT, HOST, () => console.log(`redo server on ${HOST ?? "*"}:${PORT}, world ${world.seedName}`));
